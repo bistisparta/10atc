@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Davraz Dağı eteklerinde Çobanisa köyünde kayak ekipmanı kiralama ve satış hizmetleri. Profesyonel kayak setleri, kızaklar ve daha fazlası.">
+    <title>Davraz Kayak Ekipmanları | Çobanisa - Kiralama & Satış</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --secondary: #63b3ed;
+            --accent: #4fd1c5;
+            --accent-glow: rgba(79, 209, 197, 0.3);
+            --snow: #f7fafc;
+            --ice: #e2e8f0;
+            --dark: #0d1b2a;
+            --gradient-primary: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #3182ce 100%);
+            --gradient-accent: linear-gradient(135deg, #4fd1c5 0%, #63b3ed 100%);
+            --gradient-dark: linear-gradient(180deg, #0d1b2a 0%, #1a365d 100%);
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-glow: 0 0 40px rgba(99, 179, 237, 0.3);
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--snow);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Snowfall Animation */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+            padding: 1rem 2rem;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(26, 54, 93, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: var(--transition-smooth);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-dark);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-mountains {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.1) 100%);
+            clip-path: polygon(0 100%, 15% 40%, 30% 70%, 45% 30%, 60% 60%, 75% 20%, 90% 50%, 100% 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: var(--dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--ice);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: var(--dark);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator a {
+            color: white;
+            font-size: 2rem;
+            opacity: 0.7;
+            transition: var(--transition-smooth);
+        }
+
+        .scroll-indicator a:hover {
+            opacity: 1;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--snow);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .about-image::before {
+            content: '🏔️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            opacity: 0.3;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-list li:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--gradient-dark);
+            color: white;
+        }
+
+        .services .section-title {
+            color: white;
+        }
+
+        .services .section-subtitle {
+            color: var(--ice);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-accent);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--ice);
+            font-size: 0.95rem;
+        }
+
+        /* Sales Section */
+        .sales {
+            background: linear-gradient(180deg, var(--snow) 0%, var(--ice) 100%);
+        }
+
+        .sales-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .sales-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .sales-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .sales-image {
+            height: 200px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sales-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.3) 100%);
+        }
+
+        .sales-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .sales-content {
+            padding: 1.5rem;
+        }
+
+        .sales-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .sales-content p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .sales-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .sales-price span {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--snow);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            background: var(--gradient-primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 0;
+            right: 2rem;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 0 0 15px 15px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.featured .pricing-header {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-header p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .pricing-card.featured .pricing-header p {
+            color: var(--ice);
+        }
+
+        .pricing-amount {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-amount .price {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .pricing-amount .period {
+            font-size: 1rem;
+            color: #64748b;
+        }
+
+        .pricing-card.featured .pricing-amount .period {
+            color: var(--ice);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .pricing-card.featured .pricing-features li {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--gradient-dark);
+            color: white;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact .section-subtitle {
+            color: var(--ice);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            transition: var(--transition-smooth);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-accent);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: var(--ice);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gradient-accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .form-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--ice);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        .footer-copyright {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13, 27, 42, 0.98);
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .services-grid,
+            .sales-showcase,
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-list li {
+                padding: 0.75rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .btn {
+                padding: 0.875rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Snowfall Effect -->
+    <div class="snowflakes" aria-hidden="true" id="snowflakes"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">
+                <span class="logo-icon">⛷️</span>
+                Davraz Ski
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero">Ana Sayfa</a></li>
+                <li><a href="#about">Hakkımızda</a></li>
+                <li><a href="#services">Kiralama</a></li>
+                <li><a href="#sales">Satış</a></li>
+                <li><a href="#pricing">Fiyatlar</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="mobile-close" onclick="toggleMobileMenu()">✕</span>
+        <a href="#hero" onclick="toggleMobileMenu()">Ana Sayfa</a>
+        <a href="#about" onclick="toggleMobileMenu()">Hakkımızda</a>
+        <a href="#services" onclick="toggleMobileMenu()">Kiralama</a>
+        <a href="#sales" onclick="toggleMobileMenu()">Satış</a>
+        <a href="#pricing" onclick="toggleMobileMenu()">Fiyatlar</a>
+        <a href="#contact" onclick="toggleMobileMenu()">İletişim</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-mountains"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🏔️ Davraz Dağı • Çobanisa Köyü</div>
+            <h1>Kayak Keyfiniz <span>Bizimle</span> Başlasın</h1>
+            <p class="hero-subtitle">
+                Davraz Dağı'nın eteklerinde, Çobanisa köyünde profesyonel kayak ekipmanı kiralama ve satış hizmetleri.
+                Kaliteli ekipmanlarla unutulmaz bir kayak deneyimi yaşayın.
+            </p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    🎿 Kiralama Hizmetleri
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    📞 Bize Ulaşın
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#about">↓</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-image slide-left">
+                    <div class="about-image-placeholder"></div>
+                </div>
+                <div class="about-content slide-right">
+                    <span class="section-tag">Hakkımızda</span>
+                    <h3>Davraz'ın Güvenilir Kayak Partneri</h3>
+                    <p>
+                        10 yılı aşkın tecrübemizle Davraz Dağı'nın muhteşem pistlerinde kayak tutkunlarına hizmet
+                        veriyoruz. Çobanisa köyündeki merkezi konumumuz sayesinde pistlere kolay erişim sağlıyoruz.
+                    </p>
+                    <p>
+                        Profesyonel ekibimiz, her seviyeden kayakçıya uygun ekipman seçimi konusunda destek sunar. Tüm
+                        ekipmanlarımız düzenli olarak bakımdan geçirilir ve güvenliğiniz için kontrol edilir.
+                    </p>
+                    <ul class="feature-list">
+                        <li>
+                            <div class="feature-icon">✓</div>
+                            <div>
+                                <strong>Profesyonel Ekipman</strong>
+                                <p>En son teknoloji kayak ve snowboard ekipmanları</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon">✓</div>
+                            <div>
+                                <strong>Uzman Kadro</strong>
+                                <p>Deneyimli ekibimizle doğru ekipman seçimi</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="feature-icon">✓</div>
+                            <div>
+                                <strong>Uygun Fiyatlar</strong>
+                                <p>Bütçenize uygun esnek fiyatlandırma seçenekleri</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Kiralama Hizmetleri</span>
+                <h2 class="section-title">Kayak Ekipmanı Kiralama</h2>
+                <p class="section-subtitle">
+                    İhtiyacınıza uygun profesyonel ekipmanları günlük veya haftalık olarak kiralayın
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎿</div>
+                    <h3>Kayak Seti</h3>
+                    <p>Kayak, baton ve ayakkabı dahil tam set kiralama. Başlangıç, orta ve ileri seviye seçenekleri
+                        mevcuttur.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🏂</div>
+                    <h3>Snowboard Seti</h3>
+                    <p>Snowboard ve bot dahil komple set. Tüm beden ve seviyeler için uygun ekipmanlar.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🛷</div>
+                    <h3>Kızak Kiralama</h3>
+                    <p>Aileler ve çocuklar için güvenli kızak seçenekleri. Eğlence garantili!</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🧤</div>
+                    <h3>Aksesuar Kiralama</h3>
+                    <p>Kask, gözlük, eldiven ve diğer koruyucu ekipman kiralama hizmeti.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">👶</div>
+                    <h3>Çocuk Ekipmanları</h3>
+                    <p>Minik kayakçılar için özel boyutlandırılmış güvenli ekipman setleri.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🔧</div>
+                    <h2>Bakım & Servis</h2>
+                    <p>Kayak ve snowboard bakımı, bağlama ayarı ve tamir hizmetleri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales Section -->
+    <section class="sales" id="sales">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Satış</span>
+                <h2 class="section-title">Ekipman Satışı</h2>
+                <p class="section-subtitle">
+                    Kendi ekipmanınızı satın alarak her sezonda kayak keyfini yaşayın
+                </p>
+            </div>
+            <div class="sales-showcase">
+                <div class="sales-item fade-in">
+                    <div class="sales-image">
+                        <span class="sales-badge">Popüler</span>
+                        🎿
+                    </div>
+                    <div class="sales-content">
+                        <h3>Profesyonel Kayak Seti</h3>
+                        <p>İleri seviye kayakçılar için premium kayak seti. Baton dahil.</p>
+                        <div class="sales-price">₺8.500 <span>/ set</span></div>
+                    </div>
+                </div>
+                <div class="sales-item fade-in">
+                    <div class="sales-image">
+                        <span class="sales-badge">Yeni</span>
+                        🏂
+                    </div>
+                    <div class="sales-content">
+                        <h3>Snowboard Seti</h3>
+                        <p>Orta-ileri seviye snowboard ve bağlama seti.</p>
+                        <div class="sales-price">₺6.800 <span>/ set</span></div>
+                    </div>
+                </div>
+                <div class="sales-item fade-in">
+                    <div class="sales-image">
+                        🥾
+                    </div>
+                    <div class="sales-content">
+                        <h3>Kayak Ayakkabısı</h3>
+                        <p>Rahat ve sıcak tutan profesyonel kayak botları.</p>
+                        <div class="sales-price">₺2.400 <span>/ çift</span></div>
+                    </div>
+                </div>
+                <div class="sales-item fade-in">
+                    <div class="sales-image">
+                        <span class="sales-badge">İndirim</span>
+                        🛷
+                    </div>
+                    <div class="sales-content">
+                        <h3>Aile Kızağı</h3>
+                        <p>2-3 kişilik dayanıklı ve güvenli ahşap kızak.</p>
+                        <div class="sales-price">₺950 <span>/ adet</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Fiyatlandırma</span>
+                <h2 class="section-title">Kiralama Fiyatları</h2>
+                <p class="section-subtitle">
+                    İhtiyacınıza uygun esnek kiralama paketleri
+                </p>
+            </div>
+            <div class="pricing-cards">
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3>Günlük Paket</h3>
+                        <p>Tek günlük kayak deneyimi için ideal</p>
+                    </div>
+                    <div class="pricing-amount">
+                        <span class="price">₺350</span>
+                        <span class="period">/ gün</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Kayak veya Snowboard</li>
+                        <li>Ayakkabı / Bot</li>
+                        <li>Baton (kayak için)</li>
+                        <li>Temel sigorta</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary"
+                        style="width: 100%; justify-content: center;">Rezervasyon Yap</a>
+                </div>
+                <div class="pricing-card featured fade-in">
+                    <div class="pricing-badge">En Popüler</div>
+                    <div class="pricing-header">
+                        <h3>Hafta Sonu Paketi</h3>
+                        <p>2 günlük kayak tatili için tasarlandı</p>
+                    </div>
+                    <div class="pricing-amount">
+                        <span class="price">₺600</span>
+                        <span class="period">/ 2 gün</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Kayak veya Snowboard</li>
+                        <li>Ayakkabı / Bot</li>
+                        <li>Baton (kayak için)</li>
+                        <li>Kask dahil</li>
+                        <li>Gözlük dahil</li>
+                        <li>Genişletilmiş sigorta</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">Rezervasyon
+                        Yap</a>
+                </div>
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3>Haftalık Paket</h3>
+                        <p>Uzun tatiller için ekonomik seçenek</p>
+                    </div>
+                    <div class="pricing-amount">
+                        <span class="price">₺1.800</span>
+                        <span class="period">/ hafta</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Kayak veya Snowboard</li>
+                        <li>Ayakkabı / Bot</li>
+                        <li>Baton (kayak için)</li>
+                        <li>Tüm aksesuarlar dahil</li>
+                        <li>Premium sigorta</li>
+                        <li>Ücretsiz bakım desteği</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary"
+                        style="width: 100%; justify-content: center;">Rezervasyon Yap</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">İletişim</span>
+                <h2 class="section-title">Bize Ulaşın</h2>
+                <p class="section-subtitle">
+                    Sorularınız veya rezervasyon için bizimle iletişime geçin
+                </p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item slide-left">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Adres</h4>
+                            <p>Modern Evler Mah. 13. Cad No:84<br>Isparta</p>
+                        </div>
+                    </div>
+                    <div class="contact-item slide-left">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p>+90 (246) 123 45 67<br>+90 (532) 987 65 43</p>
+                        </div>
+                    </div>
+                    <div class="contact-item slide-left">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>E-posta</h4>
+                            <p>info@davrazski.com<br>rezervasyon@davrazski.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item slide-left">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <h4>Çalışma Saatleri</h4>
+                            <p>Her gün: 08:00 - 18:00<br>Sezon: Aralık - Mart</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form slide-right">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Adınız Soyadınız</label>
+                            <input type="text" id="name" placeholder="Adınızı giriniz" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta Adresiniz</label>
+                            <input type="email" id="email" placeholder="E-posta adresinizi giriniz" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon Numaranız</label>
+                            <input type="tel" id="phone" placeholder="Telefon numaranızı giriniz">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mesajınız</label>
+                            <textarea id="message" placeholder="Mesajınızı yazınız..." required></textarea>
+                        </div>
+                        <button type="submit" class="form-btn">Mesaj Gönder 📨</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">⛷️ Davraz Ski</div>
+            <div class="footer-links">
+                <a href="#hero">Ana Sayfa</a>
+                <a href="#about">Hakkımızda</a>
+                <a href="#services">Kiralama</a>
+                <a href="#sales">Satış</a>
+                <a href="#pricing">Fiyatlar</a>
+                <a href="#contact">İletişim</a>
+            </div>
+            <div class="footer-social">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="WhatsApp">💬</a>
+            </div>
+            <p class="footer-copyright">
+                © 2026 Davraz Ski - Çobanisa. Tüm hakları saklıdır.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Snowfall Effect
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakes');
+            const snowflakeSymbols = ['❄', '❅', '❆', '✻', '✼'];
+
+            for (let i = 0; i < 30; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = snowflakeSymbols[Math.floor(Math.random() * snowflakeSymbols.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.fontSize = (Math.random() * 0.8 + 0.6) + 'rem';
+                snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+                container.appendChild(snowflake);
+            }
+        }
+
+        createSnowflakes();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .slide-left, .slide-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact Form Handler
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+
+            // Simple form validation feedback
+            alert(`Teşekkürler ${name}! 
+
+Mesajınız alındı. En kısa sürede sizinle iletişime geçeceğiz.
+
+📧 E-posta: ${email}
+📞 Telefon: ${phone || 'Belirtilmedi'}`);
+
+            this.reset();
+        });
+
+        // Add staggered animation delay to service cards
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.transitionDelay = (index * 0.1) + 's';
+        });
+
+        document.querySelectorAll('.sales-item').forEach((item, index) => {
+            item.style.transitionDelay = (index * 0.1) + 's';
+        });
+
+        document.querySelectorAll('.pricing-card').forEach((card, index) => {
+            card.style.transitionDelay = (index * 0.15) + 's';
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero-content');
+            const scrolled = window.scrollY;
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                hero.style.opacity = 1 - (scrolled / (window.innerHeight * 0.8));
+            }
+        });
+    </script>
+</body>
+
+</html>
